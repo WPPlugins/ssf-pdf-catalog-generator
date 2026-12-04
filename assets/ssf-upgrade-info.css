@@ -1,0 +1,35 @@
+/* Loaded only on the explicitly opened Pro information page. */
+.ssf-upgrade-plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.ssf-upgrade-plans .button {
+    white-space: normal;
+    height: auto;
+    padding: 4px 12px;
+}
+
+.ssf-upgrade-details {
+    max-width: 1100px;
+}
+
+.ssf-upgrade-expanded .ssf-upgrade-plan {
+    flex: 1 1 220px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.ssf-upgrade-expanded h2 {
+    margin-top: 0;
+}
+
+.ssf-upgrade-details a:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 3px;
+}
+

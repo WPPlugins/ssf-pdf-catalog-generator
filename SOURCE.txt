@@ -1,0 +1,20 @@
+Source and packaging
+====================
+All plugin PHP, JavaScript and CSS sources are included in readable form. No asset build is required.
+PDF dependencies are pinned in composer.lock. Obtain their unmodified source from the repository URLs and commit references in that file; original copyright and license files are retained under vendor/.
+To rebuild dependencies: run composer install --no-dev --prefer-dist --optimize-autoloader, using composer.json and composer.lock.
+Remove vendor/paragonie/random_compat/build-phar.sh from the release package: it is an upstream development helper, not a runtime dependency, and the WordPress.org upload checker excludes shell scripts.
+To reproduce the compact font distribution, retain DejaVuSans*.ttf, XB Riyaz*.ttf and TaameyDavidCLM*.ttf (case-insensitive) and all font license/readme files in vendor/mpdf/mpdf/ttfonts/. Exclude other .ttf and .otf files. The renderer explicitly configures the retained fonts. Supported document languages: English, Spanish, French, German, Italian, Portuguese, Arabic, Urdu, Persian, Hebrew, Turkish and Indonesian.
+The optional Pro and Agency add-ons are separate products. Their implementations and provider clients are not included or unlocked by a license key in this Free package.
+
+WordPress.org packaging changes in 1.0.4 (1 December 2026):
+After installing the locked dependencies and pruning unused fonts, apply these filename-only changes in vendor/mpdf/mpdf/ttfonts/. Font binaries, internal family names, copyrights and license contents are unchanged:
+- XB Riyaz.ttf -> XB-Riyaz.ttf
+- XB RiyazBd.ttf -> XB-RiyazBd.ttf
+- XB RiyazIt.ttf -> XB-RiyazIt.ttf
+- XB RiyazBdIt.ttf -> XB-RiyazBdIt.ttf
+- Lateef font OFL.txt -> Lateef-font-OFL.txt
+- XW Zar Font Info.txt -> XW-Zar-Font-Info.txt
+Update the four corresponding xbriyaz font paths in vendor/mpdf/mpdf/src/Config/FontVariables.php to the renamed TTF filenames. This local upstream configuration change is required for all regular, bold, italic and bold-italic PDF rendering. Preserve the renamed license files when redistributing. No filenames may contain spaces or collide when compared case-insensitively.
+
+Additionally remove parentheses from the 27 filenames in vendor/mpdf/mpdf/data/collations/ (for example Azeri_(Cyrillic)_Azerbaijan.php becomes Azeri_Cyrillic_Azerbaijan.php). Collation table contents are unchanged. The corresponding local change in vendor/mpdf/mpdf/src/Mpdf.php strips parentheses from the InsertIndex collation group before matching and loading the file, so original upstream group arguments remain supported.

@@ -1,0 +1,13 @@
+Bundled dependencies; original license files remain with each package.
+
+mpdf/mpdf v8.3.1 | GPL-2.0-only | https://github.com/mpdf/mpdf.git
+mpdf/psr-http-message-shim v2.0.1 | MIT | https://github.com/mpdf/psr-http-message-shim.git
+mpdf/psr-log-aware-trait v3.0.0 | MIT | https://github.com/mpdf/psr-log-aware-trait.git
+mpdf/qrcode v1.2.2 | LGPL-2.1-or-later | https://github.com/mpdf/qrcode.git
+myclabs/deep-copy 1.14.0 | MIT | https://github.com/myclabs/DeepCopy.git
+paragonie/random_compat v9.99.100 | MIT | https://github.com/paragonie/random_compat.git
+psr/http-message 2.0 | MIT | https://github.com/php-fig/http-message.git
+psr/log 3.0.2 | MIT | https://github.com/php-fig/log.git
+setasign/fpdi v2.6.9 | MIT | https://github.com/Setasign/FPDI.git
+
+mPDF includes Unicode font assets under their own notices in vendor/mpdf/mpdf/ttfonts/. Preserve those licenses when redistributing.

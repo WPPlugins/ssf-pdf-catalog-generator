@@ -1,0 +1,14 @@
+{
+  "name": "ssfllc/pdf-catalog-generator",
+  "description": "PDF rendering dependencies for SSF PDF Catalog",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "mpdf/mpdf": "^8.2",
+    "mpdf/qrcode": "^1.2"
+  },
+  "config": {
+    "allow-plugins": false,
+    "sort-packages": true
+  }
+}
